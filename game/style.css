@@ -1,0 +1,123 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff7e8;
+  background:
+    radial-gradient(900px 500px at 15% -10%, #2b6f8e 0, transparent 60%),
+    radial-gradient(900px 600px at 90% 110%, #7a3b5e 0, transparent 55%),
+    linear-gradient(160deg, #10283d, #173a52 55%, #1d2b4a);
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+}
+#app { width: min(1200px, 100%); }
+#hud {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.brand { flex: 1.4; padding: 4px 6px; }
+.brand h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 3px;
+  color: #ffd166;
+  text-shadow: 0 3px 0 #9c5a12, 0 6px 18px rgba(0,0,0,.45);
+}
+.brand p { margin: 2px 0 0; font-size: 16px; letter-spacing: 4px; text-transform: uppercase; color: #bfe3f2; }
+.stat {
+  min-width: 104px;
+  text-align: center;
+  background: rgba(255,255,255,.09);
+  border: 2px solid rgba(255,255,255,.18);
+  border-radius: 16px;
+  padding: 6px 10px 8px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 8px 20px rgba(0,0,0,.25);
+}
+.stat span { display: block; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: #bfe3f2; }
+.stat strong { display: block; font-size: 32px; line-height: 1.1; color: #ffffff; }
+#lives { color: #ff6b81; letter-spacing: 2px; }
+.stat.found strong { color: #7bf1a8; }
+.stat.remain { background: linear-gradient(180deg, #ffb703, #fb8500); border-color: #ffe1a8; }
+.stat.remain span { color: #5c3400; font-weight: 700; }
+.stat.remain strong { color: #431f00; font-size: 40px; }
+#stage { position: relative; }
+#board {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.16);
+  cursor: crosshair;
+  background: #8fd3e8;
+}
+#overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 24, 40, .55);
+  border-radius: 20px;
+  backdrop-filter: blur(2px);
+}
+#overlay.show { display: flex; }
+.panel {
+  text-align: center;
+  background: linear-gradient(180deg, #fff8ea, #ffe9c4);
+  color: #26364a;
+  border-radius: 24px;
+  padding: 28px 44px;
+  max-width: 640px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.5);
+  border: 4px solid #ffb703;
+}
+.panel h2 { margin: 0 0 8px; font-size: 44px; letter-spacing: 1px; color: #173a52; }
+.panel p { margin: 6px 0; font-size: 19px; }
+.panel .big-score { font-size: 72px; font-weight: 900; color: #e76f51; line-height: 1; margin: 10px 0; }
+.panel .grid { display: flex; gap: 14px; justify-content: center; margin: 14px 0; }
+.panel .cell { background: #fff; border-radius: 14px; padding: 8px 18px; border: 2px solid #f2d5a0; }
+.panel .cell span { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8a6d3b; }
+.panel .cell strong { font-size: 30px; }
+.panel button, .buttons button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 26px;
+  background: linear-gradient(180deg, #2a9d8f, #1d7a6f);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #14524b, 0 12px 24px rgba(0,0,0,.3);
+}
+.panel button:active, .buttons button:active { transform: translateY(3px); box-shadow: 0 3px 0 #14524b; }
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+  background: rgba(255,255,255,.08);
+  border: 2px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  padding: 10px 16px;
+}
+#dots { display: flex; gap: 7px; }
+.dot {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 3px solid #ffd166; background: transparent;
+}
+.dot.on { background: #06d6a0; border-color: #baffd9; box-shadow: 0 0 12px #06d6a0; }
+#message { flex: 1; margin: 0; font-size: 18px; color: #eaf6fb; }
+.buttons { display: flex; gap: 10px; }
+.buttons button { padding: 10px 18px; font-size: 16px; }
+#keys { text-align: center; color: #9fc6d8; margin: 8px 0 0; font-size: 14px; letter-spacing: .4px; }
+@media (max-width: 900px) {
+  #hud { flex-wrap: wrap; }
+  .brand h1 { font-size: 26px; }
+  .stat { min-width: 84px; }
+  .stat strong { font-size: 24px; }
+  #bar { flex-wrap: wrap; }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>TWIN HARBOR</h1>
+      <p>Spot the difference</p>
+    </div>
+    <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+    <div class="stat"><span>Lives</span><strong id="lives">♥♥♥</strong></div>
+    <div class="stat"><span>Wave</span><strong id="wave">1 / 6</strong></div>
+    <div class="stat"><span>Time</span><strong id="time">90</strong></div>
+    <div class="stat found"><span>Found</span><strong id="found">0 / 5</strong></div>
+    <div class="stat remain"><span>Remaining</span><strong id="remain">5</strong></div>
+  </header>
+
+  <section id="stage">
+    <canvas id="board" width="1160" height="500" aria-label="Two nearly identical harbor cafe pictures"></canvas>
+    <div id="overlay"></div>
+  </section>
+
+  <footer id="bar">
+    <div id="dots" aria-label="Difference progress"></div>
+    <p id="message">Click a difference in either picture. Wrong clicks cost a life.</p>
+    <div class="buttons">
+      <button id="hintBtn" type="button">Hint (H) · <b id="hints">3</b></button>
+      <button id="pauseBtn" type="button">Pause (P)</button>
+      <button id="restartBtn" type="button">Restart (R)</button>
+    </div>
+  </footer>
+  <p id="keys">Keyboard: arrow keys move the ring, Enter checks it, H = hint, P = pause, R = restart.</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
